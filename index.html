@@ -1,0 +1,122 @@
+
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>28号家长见面会预约平台</title>
+    <meta name="description" content="28号家长见面会预约平台，方便家长预约28号家长见面会">
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container fade-in">
+        <header class="header">
+            <div class="header-content">
+                <h1 style="font-size: 1.5rem;"><i class="fas fa-calendar-check"></i> 家长见面会预约平台 Parents Meeting Booking System</h1>
+            </div>
+        </header>
+
+        <main class="booking-section">
+            <!-- 统计信息栏 -->
+            <section class="stats-bar slide-in">
+                <div class="stat-item">
+                    <div class="stat-icon">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                    <div class="stat-number" id="total-slots">25</div>
+                    <div class="stat-label">总时段 Total Slots</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-icon">
+                        <i class="fas fa-check-circle"></i>
+                    </div>
+                    <div class="stat-number" id="available-slots">25</div>
+                    <div class="stat-label">可预约 Slots Available</div>
+                </div>
+            </section>
+
+            <!-- 预约表单 -->
+            <section class="booking-form slide-in">
+                <h2 class="form-title">
+                    <i class="fas fa-search"></i> 查询您的预约 Check Your Booking
+                </h2>
+                <form id="booking-form" novalidate>
+                    <div class="form-group">
+                        <div class="input-wrapper">
+                            <label for="parent-name">
+                                <i class="fas fa-user"></i> 家长姓名 Parent Name
+                            </label>
+                            <input 
+                                type="text" 
+                                id="parent-name" 
+                                class="form-input" 
+                                placeholder="请输入家长姓名（中文或英文） Parent Name"
+                                required
+                                autocomplete="name"
+                            >
+                            <div class="input-feedback"></div>
+                        </div>
+                        <div class="input-wrapper">
+                            <label for="child-name">
+                                <i class="fas fa-child"></i> 孩子姓名 Child Name
+                            </label>
+                            <input 
+                                type="text" 
+                                id="child-name" 
+                                class="form-input" 
+                                placeholder="请输入孩子中文姓名 Please input student name"
+                                autocomplete="given-name"
+                            >
+                            <div class="input-feedback"></div>
+                        </div>
+                    </div>
+                    <button type="submit" id="check-booking-button" class="book-button">
+                        <i class="fas fa-search"></i>
+                        <span>查询预约 Check Booking</span>
+                    </button>
+                </form>
+                <div id="status-message" class="status-message" role="alert" aria-live="polite"></div>
+            </section>
+
+            <!-- 预约操作区域 -->
+            <section id="booking-actions" class="booking-actions slide-in" style="display: none;">
+                <div class="form-buttons">
+                    <button id="book-button" class="book-button">
+                        <i class="fas fa-calendar-plus"></i>
+                        <span>预约选中时段</span>
+                    </button>
+                    <button id="cancel-button" class="cancel-button">
+                        <i class="fas fa-calendar-minus"></i>
+                        <span>取消预约</span>
+                    </button>
+                </div>
+            </section>
+
+            <!-- 时间段选择区域 -->
+            <section class="slots-section slide-in" style="display: none;">
+                <h2 class="section-title">
+                    <i class="fas fa-clock"></i> 可用时间段 Slots Available
+                </h2>
+                <div id="slots-container" class="slots-container">
+                    <!-- 时间方块将动态生成在这里 -->
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- 加载指示器 -->
+    <div id="loading-overlay" class="loading-overlay" style="display: none;">
+        <div class="loading-spinner">
+            <div class="spinner"></div>
+            <p>正在处理您的请求...</p>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/leancloud-storage@4.11.1/dist/av-min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
